@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { getAllSurveys, checkServerHealth, getServerHealth } from '../utils/supabase/survey';
 import { updateDatabaseSchema } from '../utils/supabase/schema';
 
@@ -32,7 +32,7 @@ export function SurveyDataViewer({ onBack }: SurveyDataViewerProps) {
   const checkServer = async () => {
     const isHealthy = await checkServerHealth();
     setServerStatus(isHealthy);
-    
+
     // 상세 헬스 정보 가져오기
     const health = await getServerHealth();
     setHealthInfo(health);
@@ -42,10 +42,10 @@ export function SurveyDataViewer({ onBack }: SurveyDataViewerProps) {
     try {
       setLoading(true);
       setError('');
-      
+
       console.log('설문 데이터 로딩 중...');
       const result = await getAllSurveys();
-      
+
       if (result.success && result.data) {
         setSurveys(result.data);
         console.log('설문 데이터 로딩 완료:', result.data.length, '개');
@@ -126,7 +126,7 @@ export function SurveyDataViewer({ onBack }: SurveyDataViewerProps) {
           >
             {loading ? '로딩 중...' : '새로고침'}
           </button>
-          
+
           {/* 스키마 업데이트 버튼 */}
           <button
             onClick={async () => {
@@ -174,7 +174,7 @@ export function SurveyDataViewer({ onBack }: SurveyDataViewerProps) {
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-INSERT INTO ai_cosmetic_surveys (name, age, skin_type, status) VALUES 
+INSERT INTO ai_cosmetic_surveys (name, age, skin_type, status) VALUES
 ('테스트사용자1', 25, '건성', 'completed'),
 ('테스트사용자2', 30, '지성', 'in_progress'),
 ('테스트사용자3', 28, '중성', 'completed');`}
@@ -259,7 +259,7 @@ INSERT INTO ai_cosmetic_surveys (name, age, skin_type, status) VALUES
                         <p className="text-gray-900">{survey.status}</p>
                       </div>
                     </div>
-                    
+
                     <div className="mt-4 pt-4 border-t border-gray-100">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-500">
                         <div>

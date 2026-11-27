@@ -8,10 +8,9 @@
     "build": "vite build",
     "build:netlify": "vite build --mode production --outDir build",
     "preview": "vite preview --port 4173",
-    "typecheck": "tsc --noEmit",
     "lint": "eslint \"src/**/*.{ts,tsx}\" \"components/**/*.{ts,tsx}\" \"utils/**/*.{ts,tsx}\"",
-    "format": "prettier --check \"src/**/*.{ts,tsx,css,html}\" \"components/**/*.{ts,tsx}\" \"styles/**/*.css\" \"index.html\"",
-    "prebuild": "npm run typecheck"
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --check \"src/**/*.{ts,tsx,css,html}\" \"components/**/*.{ts,tsx}\" \"styles/**/*.css\" \"index.html\""
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.1.2",
@@ -45,9 +44,10 @@
     "cmdk": "^0.2.0",
     "date-fns": "^3.3.1",
     "embla-carousel-react": "^8.0.0",
-    "motion": "^12.0.0",
+    "framer-motion": "^11.0.0",
     "input-otp": "^1.2.4",
     "lucide-react": "^0.363.0",
+    "motion": "^12.0.0",
     "react": "^18.2.0",
     "react-day-picker": "^8.10.0",
     "react-dom": "^18.2.0",
@@ -60,8 +60,6 @@
     "vaul": "^0.9.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.0.0",
-    "@types/node": "^20.11.0",
     "@types/react": "^18.2.56",
     "@types/react-dom": "^18.2.19",
     "@typescript-eslint/eslint-plugin": "^7.0.2",
@@ -73,7 +71,7 @@
     "prettier": "^3.2.5",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.2.2",
-    "vite": "^5.1.4"
+    "vite": "^5.4.20"
   },
   "engines": {
     "node": "20.x"

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { TypewriterText } from './TypewriterText';
 import { Button } from './ui/button';
 
@@ -32,7 +32,7 @@ export function ReportResult({ userInfo, onRestart }: ReportResultProps) {
           transition={{ duration: 0.8 }}
           className="mb-8"
         >
-          <h1 className="pretendard-semibold text-3xl sm:text-4xl md:text-5xl brand-color mb-6">
+          <h1 className="font-['Pretendard:SemiBold',_sans-serif] text-3xl sm:text-4xl md:text-5xl text-[#102a71] mb-6">
             반가워요 {userInfo.name}님!
           </h1>
         </motion.div>

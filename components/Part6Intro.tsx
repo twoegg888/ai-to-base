@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { TypewriterText } from './TypewriterText';
 
 interface Part6IntroProps {
@@ -40,7 +40,7 @@ export function Part6Intro({ onComplete }: Part6IntroProps) {
             transition={{ delay: 0.3, duration: 0.5 }}
             className="absolute font-['Pretendard:SemiBold',_sans-serif] leading-[0] left-1/2 not-italic text-[#ffde59] text-lg sm:text-xl md:text-[22px] lg:text-2xl xl:text-[30px] text-center text-nowrap top-[calc(20%+12px)] sm:top-[calc(22%+13px)] md:top-[calc(24%+14px)] lg:top-[calc(26%+15px)] xl:top-[calc(28%+17px)] tracking-[-0.9px] translate-x-[-50%]"
           >
-            <motion.p 
+            <motion.p
               animate={{ scale: [1, 1.05, 1] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               className="leading-[normal] whitespace-pre"

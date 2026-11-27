@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { TypewriterText } from './TypewriterText';
 
 interface GuideScreenProps {
@@ -19,7 +19,7 @@ export function GuideScreen({ onComplete }: GuideScreenProps) {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.3 }}
-        className="flex flex-col pretendard-semibold justify-center leading-[normal] brand-color text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.02em] mb-16 md:mb-32"
+        className="flex flex-col font-['Pretendard:SemiBold',_sans-serif] justify-center leading-[normal] text-[#102a71] text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.02em] mb-16 md:mb-32"
       >
         <p className="mb-0">모르는 단어가</p>
         <p className="mb-0">나온다면</p>

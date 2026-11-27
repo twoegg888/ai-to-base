@@ -1,5 +1,5 @@
-import { Component, ErrorInfo, ReactNode } from 'react';
-import { motion } from 'motion/react';
+import React, { Component, ErrorInfo, ReactNode } from 'react';
+import { motion } from 'framer-motion';
 import { RefreshCw, AlertTriangle } from 'lucide-react';
 
 interface Props {
@@ -44,17 +44,17 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
               <AlertTriangle className="w-8 h-8 text-red-500" />
             </div>
-            
+
             <h2 className="text-2xl text-red-600 mb-4 font-['Pretendard:SemiBold',_sans-serif]">
               앗, 오류가 발생했어요
             </h2>
-            
+
             <p className="text-gray-600 mb-8 font-['Pretendard:Regular',_sans-serif]">
               예상치 못한 오류가 발생했습니다.<br />
               페이지를 새로고침하거나 다시 시도해보세요.
             </p>
-            
-            {import.meta.env.DEV && this.state.error && (
+
+            {process.env.NODE_ENV === 'development' && this.state.error && (
               <details className="text-left bg-red-50 p-4 rounded-lg mb-6 text-sm">
                 <summary className="cursor-pointer text-red-700 font-medium mb-2">
                   개발자 정보 (클릭하여 확장)
@@ -64,7 +64,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 </pre>
               </details>
             )}
-            
+
             <div className="flex gap-4 justify-center">
               <button
                 onClick={this.handleRestart}
@@ -73,7 +73,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 <RefreshCw size={18} />
                 다시 시도
               </button>
-              
+
               <button
                 onClick={this.handleReload}
                 className="px-6 py-3 bg-[#102A71] text-white rounded-xl font-['Pretendard:SemiBold',_sans-serif] hover:bg-[#0d2260] transition-colors duration-300 flex items-center gap-2"

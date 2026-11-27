@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 
 interface IntroScreenProps {
   onComplete: () => void;
@@ -18,7 +18,7 @@ export function IntroScreen({ onComplete }: IntroScreenProps) {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.3 }}
-        className="flex flex-col pretendard-semibold justify-center leading-[normal] brand-color text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.02em] mb-8 md:mb-16"
+        className="flex flex-col font-['Pretendard:SemiBold',_sans-serif] justify-center leading-[normal] text-[#102a71] text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl tracking-[-0.02em] mb-8 md:mb-16"
       >
         <p className="mb-0">사랑을 담아</p>
         <p className="mb-0">새로움을 전하다</p>

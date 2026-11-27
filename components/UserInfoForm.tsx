@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { TypewriterText } from './TypewriterText';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -12,7 +12,9 @@ interface UserInfoFormProps {
 type Step = 'intro' | 'name' | 'age' | 'complete';
 
 export function UserInfoForm({ onSubmit, onBack }: UserInfoFormProps) {
-  const [currentStep, setCurrentStep] = useState<Step>('intro');
+  const [currentStep, setCurrentStep] = useState<Step>(() =>
+    document.getElementById('root')?.dataset.connectionReview === 'true' ? 'name' : 'intro'
+  );
   const [name, setName] = useState('');
   const [age, setAge] = useState('');
   const [inputValue, setInputValue] = useState('');
@@ -32,12 +34,14 @@ export function UserInfoForm({ onSubmit, onBack }: UserInfoFormProps) {
     setCurrentStep('name');
   };
 
+  const isValidAge = (value: string) => /^\d+$/.test(value.trim()) && Number(value) >= 1 && Number(value) <= 120;
+
   const handleNext = () => {
     if (currentStep === 'name' && inputValue.trim()) {
       setName(inputValue.trim());
       setInputValue('');
       setCurrentStep('age');
-    } else if (currentStep === 'age' && inputValue.trim() && parseInt(inputValue) > 0) {
+    } else if (currentStep === 'age' && isValidAge(inputValue)) {
       setAge(inputValue.trim());
       setCurrentStep('complete');
     }
@@ -55,7 +59,7 @@ export function UserInfoForm({ onSubmit, onBack }: UserInfoFormProps) {
 
   const isCurrentStepValid = () => {
     if (currentStep === 'name') return inputValue.trim().length > 0;
-    if (currentStep === 'age') return inputValue.trim().length > 0 && parseInt(inputValue) > 0 && parseInt(inputValue) <= 120;
+    if (currentStep === 'age') return isValidAge(inputValue);
     return false;
   };
 
@@ -77,7 +81,7 @@ export function UserInfoForm({ onSubmit, onBack }: UserInfoFormProps) {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="flex flex-col pretendard-semibold justify-center leading-[normal] brand-color text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-center tracking-[-0.02em] mb-16"
+              className="flex flex-col font-['Pretendard:SemiBold',_sans-serif] justify-center leading-[normal] text-[#102a71] text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-center tracking-[-0.02em] mb-16"
             >
               <p className="mb-0">본인을 소개해주세요!</p>
             </motion.div>
@@ -87,7 +91,7 @@ export function UserInfoForm({ onSubmit, onBack }: UserInfoFormProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 1.0 }}
             >
-              <div className="pretendard-regular text-lg sm:text-xl md:text-2xl text-gray-600 text-center tracking-[-0.01em] space-y-1">
+              <div className="font-['Pretendard:Regular',_sans-serif] text-lg sm:text-xl md:text-2xl text-gray-600 text-center tracking-[-0.01em] space-y-1">
                 <TypewriterText
                   text="AI 맞춤형 레시피를 위해,"
                   speed={80}
@@ -123,10 +127,10 @@ export function UserInfoForm({ onSubmit, onBack }: UserInfoFormProps) {
                 transition={{ duration: 0.6 }}
                 className="mb-8"
               >
-                <h2 className="pretendard-semibold text-2xl sm:text-3xl md:text-4xl brand-color mb-4">
+                <h2 className="font-['Pretendard:SemiBold',_sans-serif] text-2xl sm:text-3xl md:text-4xl text-[#102a71] mb-4">
                   이름을 알려주세요
                 </h2>
-                <p className="pretendard-regular text-gray-600 text-lg">
+                <p className="font-['Pretendard:Regular',_sans-serif] text-gray-600 text-lg">
                   너무 궁금해요! 😊
                 </p>
               </motion.div>
@@ -219,7 +223,7 @@ export function UserInfoForm({ onSubmit, onBack }: UserInfoFormProps) {
                   max="120"
                   inputMode="numeric"
                 />
-                {inputValue && (parseInt(inputValue) <= 0 || parseInt(inputValue) > 120) && (
+                {inputValue && !isValidAge(inputValue) && (
                   <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}

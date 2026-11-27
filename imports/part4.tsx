@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { TypewriterText } from '../components/TypewriterText';
 
 interface Part4Props {
@@ -45,12 +45,12 @@ export default function Part4({ onComplete }: Part4Props) {
         <>
           <motion.div
             initial={{ opacity: 0, y: -50, scale: 0.8 }}
-            animate={{ 
-              opacity: 1, 
-              y: 0, 
+            animate={{
+              opacity: 1,
+              y: 0,
               scale: 1,
             }}
-            transition={{ 
+            transition={{
               duration: 0.8,
               type: "spring",
               damping: 15,
@@ -64,11 +64,11 @@ export default function Part4({ onComplete }: Part4Props) {
             transition={{ delay: 0.3, duration: 0.5 }}
             className="absolute font-['Pretendard:SemiBold',_sans-serif] leading-[0] left-1/2 not-italic text-[#ffde59] text-lg sm:text-xl md:text-[22px] lg:text-2xl xl:text-[30px] text-center text-nowrap top-[calc(20%+12px)] sm:top-[calc(22%+13px)] md:top-[calc(24%+14px)] lg:top-[calc(26%+15px)] xl:top-[calc(28%+17px)] tracking-[-0.9px] translate-x-[-50%]"
           >
-            <motion.p 
-              animate={{ 
+            <motion.p
+              animate={{
                 scale: [1, 1.05, 1],
               }}
-              transition={{ 
+              transition={{
                 duration: 2,
                 repeat: Infinity,
                 ease: "easeInOut"

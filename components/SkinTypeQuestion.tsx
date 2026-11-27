@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 
 interface SkinTypeQuestionProps {
   userName: string;
@@ -22,7 +22,24 @@ function Group1707481051({ userName }: { userName: string }) {
 export function SkinTypeQuestion({ userName, onSelectSkinType }: SkinTypeQuestionProps) {
   const [selectedType, setSelectedType] = useState<string>('');
 
-
+  const skinTypes = [
+    {
+      id: 'dry',
+      label: '건성'
+    },
+    {
+      id: 'oily',
+      label: '지성'
+    },
+    {
+      id: 'neutral',
+      label: '중성'
+    },
+    {
+      id: 'other',
+      label: '그 외'
+    }
+  ];
 
   const handleSelectType = (skinType: string) => {
     setSelectedType(skinType);
@@ -45,14 +62,14 @@ export function SkinTypeQuestion({ userName, onSelectSkinType }: SkinTypeQuestio
         onClick={() => handleSelectType('dry')}
       >
         <div aria-hidden="true" className={`absolute border-2 border-[#4f3d93] border-solid inset-0 pointer-events-none rounded-[16px] sm:rounded-[18px] md:rounded-[20px]`} />
-        
+
         {/* 텍스트 */}
         <span className={`font-['Pretendard:SemiBold',_sans-serif] text-xl sm:text-2xl md:text-[32px] text-center tracking-[-0.64px] transition-colors duration-300 ${
           selectedType === 'dry' ? 'text-white' : 'text-[#4f3d93]'
         }`}>
           건성
         </span>
-        
+
         {selectedType === 'dry' && (
           <motion.div
             initial={{ scale: 0 }}
@@ -78,14 +95,14 @@ export function SkinTypeQuestion({ userName, onSelectSkinType }: SkinTypeQuestio
         onClick={() => handleSelectType('oily')}
       >
         <div aria-hidden="true" className={`absolute border-2 border-[#4f3d93] border-solid inset-0 pointer-events-none rounded-[16px] sm:rounded-[18px] md:rounded-[20px]`} />
-        
+
         {/* 텍스트 */}
         <span className={`font-['Pretendard:SemiBold',_sans-serif] text-xl sm:text-2xl md:text-[32px] text-center tracking-[-0.64px] transition-colors duration-300 ${
           selectedType === 'oily' ? 'text-white' : 'text-[#4f3d93]'
         }`}>
           지성
         </span>
-        
+
         {selectedType === 'oily' && (
           <motion.div
             initial={{ scale: 0 }}
@@ -111,14 +128,14 @@ export function SkinTypeQuestion({ userName, onSelectSkinType }: SkinTypeQuestio
         onClick={() => handleSelectType('neutral')}
       >
         <div aria-hidden="true" className={`absolute border-2 border-[#4f3d93] border-solid inset-0 pointer-events-none rounded-[16px] sm:rounded-[18px] md:rounded-[20px]`} />
-        
+
         {/* 텍스트 */}
         <span className={`font-['Pretendard:SemiBold',_sans-serif] text-xl sm:text-2xl md:text-[32px] text-center tracking-[-0.64px] transition-colors duration-300 ${
           selectedType === 'neutral' ? 'text-white' : 'text-[#4f3d93]'
         }`}>
           중성
         </span>
-        
+
         {selectedType === 'neutral' && (
           <motion.div
             initial={{ scale: 0 }}
@@ -153,14 +170,14 @@ export function SkinTypeQuestion({ userName, onSelectSkinType }: SkinTypeQuestio
         onClick={() => handleSelectType('other')}
       >
         <div aria-hidden="true" className={`absolute border-2 border-[#4f3d93] border-solid inset-0 pointer-events-none rounded-[16px] sm:rounded-[18px] md:rounded-[20px]`} />
-        
+
         {/* 텍스트 */}
         <span className={`font-['Pretendard:SemiBold',_sans-serif] text-xl sm:text-2xl md:text-[32px] text-center tracking-[-0.64px] transition-colors duration-300 ${
           selectedType === 'other' ? 'text-white' : 'text-[#4f3d93]'
         }`}>
           그 외
         </span>
-        
+
         {selectedType === 'other' && (
           <motion.div
             initial={{ scale: 0 }}
